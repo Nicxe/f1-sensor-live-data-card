@@ -1,39 +1,30 @@
-# F1 Sensor Live Data Card (Deprecated)
+# F1 Sensor legacy dashboard cards
 
-This standalone dashboard card repository is deprecated.
+This archive preserves the 23 single-purpose F1 Sensor dashboard cards, their visual editors and the `custom:f1-session-archive-card` alias for existing Home Assistant dashboards. It is frozen. New dashboards and ongoing development use the [modular F1 Sensor card](https://nicxe.github.io/f1_sensor/cards/cards-overview).
 
-The live data cards are now bundled with the main F1 Sensor integration:
+## Install the frozen cards manually
 
-https://github.com/Nicxe/f1_sensor
+1. Back up your dashboard configuration. The cards use entities and services provided by the [F1 Sensor integration](https://github.com/Nicxe/f1_sensor).
+2. Download this repository using **Code → Download ZIP**. Extract it and copy the entire **f1-legacy-cards** directory into Home Assistant's `config/www/` directory. Keep its subdirectories and file names intact.
+3. If you have an older F1 Sensor version with **Install legacy dashboard cards**, switch that setting off before using the archive. Remove any resource pointing at the old standalone HACS copy. Keep the integration's own modular card resource.
+4. In **Settings → Dashboards → Resources**, add `/local/f1-legacy-cards/f1-sensor-live-data-card.js` as a **JavaScript module**. The resource settings require advanced mode. For YAML-managed resources, add the entry shown below to your existing resource list.
+5. Reload the browser. Existing dashboard entries keep their original `custom:f1-…` types. The archive registers its own cards and loads their images and translations from its own directory.
 
-## Card moved to the integration repository
+```yaml
+- url: /local/f1-legacy-cards/f1-sensor-live-data-card.js
+  type: module
+```
 
-Starting with F1 Sensor v5.0.0, this standalone card repository is no longer used for updates.
+The archive is distributed as a directory. Installing a single JavaScript file from HACS or a historical release will omit the required assets. To remove the archive, migrate or remove dashboards' references to these card types, remove the archive resource, delete `www/f1-legacy-cards/` and refresh the browser.
 
-If you already use the card, migrate as follows:
+## Source and compatibility
 
-1. Update **F1 Sensor** in HACS.
-2. Restart Home Assistant.
-3. Confirm the bundled live data cards work in your dashboards.
-4. Remove/uninstall this deprecated HACS dashboard repository (`Nicxe/f1-sensor-live-data-card`).
-5. Remove old Lovelace resources that point to this repository, such as `/hacsfiles/f1-sensor-live-data-card/f1-sensor-live-data-card.js`, `/local/community/f1-sensor-live-data-card/f1-sensor-live-data-card.js`, or `/local/f1-sensor-live-data-card.js`.
-6. Keep your dashboard cards as they are. Existing `custom:f1-*` card types are unchanged.
-7. Hard-refresh the browser once if the old card UI still appears.
+The snapshot comes from [F1 Sensor commit 9c304b6](https://github.com/Nicxe/f1_sensor/tree/9c304b679b72e226461c1cbc0ab5f662314ed207/custom_components/f1_sensor/www/f1-sensor-live-data-card). Its main legacy JavaScript file is byte-identical to [F1 Sensor v6.3.2](https://github.com/Nicxe/f1_sensor/releases/tag/v6.3.2). The archive includes the required platform helpers, the shared session semantics helper, the bundled Lit runtime, five tyre images and the locale catalogs. The locale manifest is pre-generated. The picker registry includes only the archived cards, so the modular card can register independently. The editors are the original single-purpose editors. If you want to use the original in-place migration preview before upgrading, run it while the cards are still bundled with your integration.
 
-F1 Sensor now manages the bundled card resource automatically at `/local/f1-sensor-live-data-card/f1-sensor-live-data-card.js?v=...`.
+On 7 December 2026 a Chromium smoke check loaded the archive from a Home Assistant 2026.12.0 development instance alongside the modular-only F1 Sensor loader (SHA-256 prefix `e0112dd9f634`). It checked the 23 picker entries, their editor factories and the archive alias, rendered the tyre card with sample data, and loaded and rendered the modular card alongside it in both resource orders. This check covers registration and sample rendering. Compatibility with future Home Assistant or F1 Sensor versions is unverified. In particular, changing or removing an upstream entity or service can affect an archived dashboard.
 
-For current installation, configuration, and card documentation, see:
+[Release v1.5.0](https://github.com/Nicxe/f1-sensor-live-data-card/releases/tag/v1.5.0) preserves the earlier May 2026 standalone distribution. The snapshot above includes additional cards developed after that release.
 
-https://nicxe.github.io/f1_sensor/cards/cards-overview
+[Project license](LICENSE) · [Bundled Lit license](f1-legacy-cards/LIT-LICENSE.txt)
 
-Please open all new card issues and feature requests in the main F1 Sensor repository and select the **Live data card** component:
-
-https://github.com/Nicxe/f1_sensor/issues
-
-This repository remains available as a historical reference, but it will not receive new card updates.
-
-## Historical assets
-
-The last standalone JavaScript file and tyre image assets remain in this repository for historical reference and for users who need to inspect the old standalone distribution.
-
-This project is not affiliated with or supported by Home Assistant, Formula 1, or the FIA.
+This project is not affiliated with Home Assistant, Formula 1 or the FIA.
